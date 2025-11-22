@@ -12,7 +12,7 @@ import java.util.Random;
 public class MainActivity extends AppCompatActivity {
 
     private TextView tvPlayerScore, tvComputerScore, tvComputerPlay, tvResult;
-    private Button btnRock, btnPaper, btnScissors, btnNewRound, btnFinish;
+    private Button btnRock, btnPaper, btnScissors, btnNewRound, btnFinish, btnResetScore;
 
     private int playerScore = 0;
     private int computerScore = 0;
@@ -40,6 +40,7 @@ public class MainActivity extends AppCompatActivity {
         btnScissors = findViewById(R.id.btnScissors);
         btnNewRound = findViewById(R.id.btnNewRound);
         btnFinish = findViewById(R.id.btnFinish);
+        btnResetScore = findViewById(R.id.btnResetScore);
 
         // um listner apenas pras 3 jogadas
         View.OnClickListener playListener = new View.OnClickListener() {
@@ -79,13 +80,21 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // finaliza o jogoo
+        // finaliza o jogo
         btnFinish.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 finishGame();
             }
         });
+
+        btnResetScore.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                resetScore();
+            }
+        });
+
 
         // inicio do jogo
         updateScoresOnScreen();
@@ -166,5 +175,23 @@ public class MainActivity extends AppCompatActivity {
         btnPaper.setEnabled(false);
         btnScissors.setEnabled(false);
     }
+
+    // reseta o jogo
+
+    private void resetScore() {
+        playerScore = 0;
+        computerScore = 0;
+
+        tvPlayerScore.setText("0");
+        tvComputerScore.setText("0");
+
+        tvComputerPlay.setText("Jogada do computador: -");
+        tvResult.setText("");
+
+        btnRock.setEnabled(true);
+        btnPaper.setEnabled(true);
+        btnScissors.setEnabled(true);
+    }
+
 }
 

@@ -95,29 +95,30 @@
             android:layout_width="88dp"
             android:layout_height="88dp"
             android:text="Pedra ✊"
-            android:textSize="16sp"/>
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="12dp"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
         <Button
             android:id="@+id/btnPaper"
             android:layout_width="88dp"
             android:layout_height="88dp"
             android:text="Papel ✋"
-            android:textSize="16sp"/>
+            android:textSize="16sp" />
 
         <Space
             android:layout_width="12dp"
-            android:layout_height="wrap_content"/>
+            android:layout_height="wrap_content" />
 
         <Button
             android:id="@+id/btnScissors"
             android:layout_width="88dp"
             android:layout_height="88dp"
             android:text="Tesoura ✌️"
-            android:textSize="16sp"/>
+            android:textSize="16sp" />
+
     </LinearLayout>
 
     <!-- jogada do computador -->
@@ -173,5 +174,17 @@
             android:layout_height="wrap_content"
             android:text="Finalizar jogo"/>
     </LinearLayout>
+
+    <Button
+        android:id="@+id/btnResetScore"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Reiniciar placar"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#6200EE"
+        android:textColor="@android:color/white"
+        app:layout_constraintTop_toBottomOf="@id/bottomButtons"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
